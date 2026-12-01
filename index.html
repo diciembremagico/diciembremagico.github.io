@@ -17,9 +17,18 @@
 <link rel="preload" as="image" href="img/foto-hero.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-<!-- META PIXEL -->
-<!-- Pega aquí el código base del Meta Pixel (con tu ID) cuando lo tengas.
-     Los botones de compra ya lanzan fbq('track','InitiateCheckout') si fbq existe. -->
+<!-- META PIXEL: solo se carga si la persona acepta las cookies (aviso al pie) -->
+<script>
+window.PIXEL_ID = '2209134413337225';
+window.cargarPixel = function(){
+  if (window.fbq) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', window.PIXEL_ID);
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'Kit Elfo Travieso 2026', content_type: 'product', value: 12.90, currency: 'EUR'});
+};
+try { if (localStorage.getItem('dm-cookies') === 'si') window.cargarPixel(); } catch(e) {}
+</script>
 <!-- /META PIXEL -->
 
 <style>
@@ -299,6 +308,18 @@ footer .legal{max-width:640px;margin:0 auto;font-size:.78rem;color:#a8937c;line-
   .extras-grid{grid-template-columns:.9fr 1.1fr;gap:48px}
   .carrusel{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin:30px 0 0;padding:0;gap:18px}
 }
+
+/* Aviso de cookies */
+.cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fffaf1;border:1px solid var(--borde);border-radius:16px;box-shadow:0 12px 32px -12px rgba(60,20,10,.45);padding:14px 16px;font-size:.88rem;line-height:1.45;color:var(--tinta)}
+.cookies[hidden]{display:none}
+.cookies p{margin:0 0 10px}
+.cookies a{color:inherit;text-decoration:underline}
+.cookies .bots{display:flex;gap:10px}
+.cookies button{flex:1;min-height:44px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--pino);background:#fff;color:var(--pino)}
+.cookies button[data-cookies="si"]{background:var(--pino);color:#fff}
+body.con-aviso .barra{display:none!important}
+footer .pie-links{display:flex;gap:16px;justify-content:center;margin:6px 0 10px;font-size:.82rem}
+footer .pie-links a{color:inherit;text-decoration:underline;opacity:.85}
 </style>
 </head>
 <body>
@@ -766,6 +787,7 @@ footer .legal{max-width:640px;margin:0 auto;font-size:.78rem;color:#a8937c;line-
 <footer>
   <div class="wrap">
     <div class="logo"><svg><use href="#i-copo"/></svg>Diciembre Mágico</div>
+    <nav class="pie-links"><a href="privacidad.html">Privacidad y cookies</a><a href="#" id="config-cookies">Configurar cookies</a></nav>
     <p class="legal">© 2026 Diciembre Mágico. Producto digital en PDF. Imágenes orientativas.<br>Este sitio no forma parte de Facebook ni de Meta Platforms, Inc. Además, este sitio no está respaldado por Facebook ni Meta de ninguna manera.</p>
   </div>
 </footer>
@@ -839,7 +861,7 @@ var TITULOS = ["¡Ha llegado!","Pesca en el lago de cereales","Un baño de espum
   /* Meta Pixel: InitiateCheckout en cualquier botón de compra */
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(){
-      if (typeof window.fbq === 'function') { try { fbq('track','InitiateCheckout'); } catch(e){} }
+      if (typeof window.fbq === 'function') { try { fbq('track','InitiateCheckout',{value:12.90,currency:'EUR'}); } catch(e){} }
     });
   });
 
@@ -863,6 +885,30 @@ var TITULOS = ["¡Ha llegado!","Pesca en el lago de cereales","Un baño de espum
   } else {
     document.querySelectorAll('.rev').forEach(function(el){ el.classList.add('vis'); });
   }
+})();
+</script>
+<div class="cookies" id="cookies" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies de Meta solo para medir nuestros anuncios. No se activan si no aceptas. <a href="privacidad.html">Más información</a></p>
+  <div class="bots"><button type="button" data-cookies="no">Rechazar</button><button type="button" data-cookies="si">Aceptar</button></div>
+</div>
+<script>
+(function(){
+  var aviso = document.getElementById('cookies');
+  function abrir(){ aviso.hidden = false; document.body.classList.add('con-aviso'); }
+  function cerrar(){ aviso.hidden = true; document.body.classList.remove('con-aviso'); }
+  var eleccion = null;
+  try { eleccion = localStorage.getItem('dm-cookies'); } catch(e) {}
+  if (eleccion !== 'si' && eleccion !== 'no') abrir();
+  aviso.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-cookies]'); if (!b) return;
+    var v = b.getAttribute('data-cookies');
+    try { localStorage.setItem('dm-cookies', v); } catch(e) {}
+    if (v === 'si') window.cargarPixel();
+    else if (window.fbq) { try { fbq('consent','revoke'); } catch(e) {} }
+    cerrar();
+  });
+  var enlace = document.getElementById('config-cookies');
+  if (enlace) enlace.addEventListener('click', function(ev){ ev.preventDefault(); abrir(); });
 })();
 </script>
 </body>
