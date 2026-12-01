@@ -320,6 +320,15 @@ footer .legal{max-width:640px;margin:0 auto;font-size:.78rem;color:#a8937c;line-
 body.con-aviso .barra{display:none!important}
 footer .pie-links{display:flex;gap:16px;justify-content:center;margin:6px 0 10px;font-size:.82rem}
 footer .pie-links a{color:inherit;text-decoration:underline;opacity:.85}
+.opiniones { background:var(--crema); }
+.opiniones h2 { max-width:24em; margin:0 auto 32px; }
+.opiniones-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr)); gap:20px; }
+.opinion { display:flex; flex-direction:column; gap:14px; margin:0; padding:24px; background:var(--papel); border:1px solid var(--borde); border-radius:var(--radio); }
+.opinion-nota { color:var(--oro-osc); letter-spacing:.12em; }
+.opinion blockquote { margin:0; line-height:1.55; }
+.opinion figcaption { margin-top:auto; padding-top:14px; border-top:1px solid var(--borde); font-weight:800; color:var(--pino); }
+.opiniones-mas summary { width:fit-content; max-width:100%; margin:18px auto 0; padding:12px; cursor:pointer; font-weight:800; color:var(--pino); text-decoration:underline; text-underline-offset:4px; }
+.opiniones-mas[open] summary { margin-bottom:12px; }
 </style>
 </head>
 <body>
@@ -682,6 +691,49 @@ footer .pie-links a{color:inherit;text-decoration:underline;opacity:.85}
         </article>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="opiniones" aria-labelledby="opiniones-titulo">
+  <div class="wrap">
+    <h2 class="centro" id="opiniones-titulo">Lo que cuentan las familias de la edición de 2025</h2>
+    <div class="opiniones-grid">
+        <figure class="opinion">
+          <span class="opinion-nota" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>Lo que más agradecí fue no tener que inventarme una travesura a las once de la noche. Muchas noches, con echar un vistazo a la idea del día y coger un par de cosas, lo tenía todo listo en unos minutos. Me ahorré ese agobio de pensar «Madre mía, ¿y qué hago yo esta noche con el elfo?».</blockquote>
+          <figcaption>Lucía L.</figcaption>
+        </figure>
+        <figure class="opinion">
+          <span class="opinion-nota" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>La primera mañana, nada más despertarse, mi hija salió corriendo al salón y, en cuanto vio al elfo, se partió de risa. Desde aquel día, lo primero que me preguntaba cada mañana era «Mamá, ¿qué habrá liado hoy?». Eso fue lo más bonito. Para ella se convirtió en todo un ritual.</blockquote>
+          <figcaption>Marta R.</figcaption>
+        </figure>
+        <figure class="opinion">
+          <span class="opinion-nota" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>Me sorprendió lo bien que quedó al imprimirlo. Los colores son muy bonitos, las cartitas están muy cuidadas y en A4 queda todo genial. Al ser un producto digital, me daba miedo que quedara un poco pobre, pero cuando lo tienes en las manos se nota que es un kit bien hecho.</blockquote>
+          <figcaption>Carmen S.</figcaption>
+        </figure>
+    </div>
+    <details class="opiniones-mas">
+      <summary>Más opiniones de familias (3)</summary>
+      <div class="opiniones-grid">
+        <figure class="opinion">
+          <span class="opinion-nota" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>Pensaba que para montar las travesuras habría que comprar mil cosas, pero casi siempre nos apañamos con lo que ya teníamos en casa. Usamos papel, vasos, juguetes de los niños y algún adorno de Navidad. Para mí eso fue lo mejor, porque quería algo sencillo y ya tenía bastante lío como para meterme en otro.</blockquote>
+          <figcaption>Luis P.</figcaption>
+        </figure>
+        <figure class="opinion">
+          <span class="opinion-nota" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>A mi hijo, lo que más le gustó fueron las cartitas. Quería leerlas enseguida y luego las iba guardando todas porque, según él, eran «los mensajes del elfo». Al final acabamos con una pequeña colección. Quedan muy bonitas al imprimirlas y se nota que están hechas con mimo. No parecen el típico folio que dejas ahí sin más.</blockquote>
+          <figcaption>Pablo M.</figcaption>
+        </figure>
+        <figure class="opinion">
+          <span class="opinion-nota" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>Al final, lo más bonito fue todo lo que pasó en casa a raíz de las travesuras del elfo. Los niños llamaban a sus abuelos para contarles qué había hecho, hacíamos fotos cada mañana y acabó siendo una tradición para toda la familia. Mi mujer ya me ha dicho que el año que viene repetimos seguro.</blockquote>
+          <figcaption>Álvaro T.</figcaption>
+        </figure>
+      </div>
+    </details>
   </div>
 </section>
 
