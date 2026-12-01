@@ -858,10 +858,10 @@ var TITULOS = ["¡Ha llegado!","Pesca en el lago de cereales","Un baño de espum
   });
   actualizar();
 
-  /* Meta Pixel: InitiateCheckout en cualquier botón de compra */
+  /* Meta Pixel: clic en comprar (InitiateCheckout y Purchase los envía Hotmart en el checkout) */
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(){
-      if (typeof window.fbq === 'function') { try { fbq('track','InitiateCheckout',{value:12.90,currency:'EUR'}); } catch(e){} }
+      if (typeof window.fbq === 'function') { try { fbq('trackCustom','ClicComprar',{value:12.90,currency:'EUR'}); } catch(e){} }
     });
   });
 
