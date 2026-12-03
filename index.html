@@ -317,7 +317,11 @@ footer .legal{max-width:640px;margin:0 auto;font-size:.78rem;color:#a8937c;line-
 .cookies .bots{display:flex;gap:10px}
 .cookies button{flex:1;min-height:44px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--pino);background:#fff;color:var(--pino)}
 .cookies button[data-cookies="si"]{background:var(--pino);color:#fff}
-body.con-aviso .barra{display:none!important}
+body.barra-on .cookies{bottom:calc(82px + env(safe-area-inset-bottom))}
+.compra-rapida{margin-top:18px}
+.compra-rapida .cta{min-height:54px;font-size:1.06rem}
+.compra-rapida small{display:block;text-align:center;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--tinta-suave)}
+@media (min-width:960px){.compra-rapida{display:none}}
 footer .pie-links{display:flex;gap:16px;justify-content:center;margin:6px 0 10px;font-size:.82rem}
 footer .pie-links a{color:inherit;text-decoration:underline;opacity:.85}
 .opiniones { background:var(--crema); }
@@ -362,6 +366,10 @@ footer .pie-links a{color:inherit;text-decoration:underline;opacity:.85}
       <div class="etiqueta"><svg><use href="#i-estrella"/></svg>Kit Elfo Travieso 2026</div>
       <h1>24 mañanas en las que tu peque <em>correrá a ver qué ha hecho el elfo</em></h1>
       <p class="sub">Tú solo necesitas <strong>2 minutos por la noche</strong>, cosas que ya tienes en casa y la cartita que viene lista para dejar al lado.</p>
+      <div class="compra-rapida">
+        <a class="cta" href="https://pay.hotmart.com/M108745536P?checkoutMode=10" data-cta>Quiero mi kit · 12,90 € <svg><use href="#i-flecha"/></svg></a>
+        <small>Descarga inmediata · Pago único · Garantía 15 días</small>
+      </div>
     </div>
 
     <div class="hero-media">
@@ -925,6 +933,7 @@ var TITULOS = ["¡Ha llegado!","Pesca en el lago de cereales","Un baño de espum
       var v = pasadoHero && !enOferta && !enFinal;
       barra.classList.toggle('visible', v);
       barra.setAttribute('aria-hidden', v ? 'false' : 'true');
+      document.body.classList.toggle('barra-on', v);
       barra.querySelector('a').tabIndex = v ? 0 : -1;
     }
     new IntersectionObserver(function(es){ es.forEach(function(e){ pasadoHero = !e.isIntersecting && e.boundingClientRect.top < 0; pintar(); }); }).observe(document.getElementById('comprar'));
